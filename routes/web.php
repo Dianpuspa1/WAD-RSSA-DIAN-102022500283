@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\EventController;
+use App\Http\Controllers\SpeakerController;
 use App\Http\Controllers\PesertaController;
 use Illuminate\Support\Facades\Route;
 
@@ -11,3 +12,5 @@ Route::resource('peserta', PesertaController::class)
     ->parameters(['peserta' => 'peserta']);
 
 Route::resource('event', EventController::class)->except(['show']);
+
+Route::resource('speaker', SpeakerController::class)->except(['show']);
