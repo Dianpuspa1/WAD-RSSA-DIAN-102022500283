@@ -45,3 +45,8 @@ Route::middleware('auth')->group(function (): void {
             ->parameters(['peserta' => 'peserta']);
     });
 });
+
+// Endpoint API untuk praktikum deployment
+Route::get('/api/events', function () {
+    return \App\Models\Event::all();
+});
