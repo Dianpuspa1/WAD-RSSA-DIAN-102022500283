@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Middleware\LogRequestMiddleware;
+use App\Http\Middleware\RoleMiddleware;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -11,7 +13,17 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        $middleware->alias([
+            'role' => RoleMiddleware::class,
+            'log.request' => LogRequestMiddleware::class,
+        ]);
+
+        $middleware->web(append: [
+            LogRequestMiddleware::class,
+        ]);
+
+        // User yang sudah login lalu membuka /login diarahkan ke sini
+        $middleware->redirectUsersTo(fn () => route('home'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
