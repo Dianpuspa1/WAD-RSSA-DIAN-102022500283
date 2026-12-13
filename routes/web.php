@@ -49,3 +49,7 @@ Route::middleware('auth')->group(function (): void {
 Route::get('/api/peserta', function () {
     return \App\Models\Peserta::all();
 });
+
+Route::get('/api/tickets', function () {
+    return \App\Models\Ticket::all();
+});
