@@ -47,6 +47,6 @@ Route::middleware('auth')->group(function (): void {
 });
 
 // Endpoint API untuk praktikum deployment
-Route::get('/api/events', function () {
-    return \App\Models\Event::all();
+Route::get('/api/tickets', function () {
+    return \App\Models\Ticket::all();
 });
