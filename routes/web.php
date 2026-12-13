@@ -45,3 +45,7 @@ Route::middleware('auth')->group(function (): void {
             ->parameters(['peserta' => 'peserta']);
     });
 });
+
+Route::get('/api/peserta', function () {
+    return \App\Models\Peserta::all();
+});
